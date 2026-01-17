@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div id="bg">
+            <input type="text" id="display" disabled>
+              <div id="buttons">
+            <button class="btn" id="clear" style="background-color: orange;">C</button>
+            <button class="btn" id="backspace" style="background-color: orange;">←</button>
+            <button class="btn" id="percent" style="background-color: orange;">%</button>
+            <button class="btn operator" id="divide" style="background-color: orange;">/</button>
+
+            <button class="btn" id="7">7</button>
+            <button class="btn" id="8">8</button>
+            <button class="btn" id="9">9</button>
+            <button class="btn operator" id="multiply" style="background-color: orange;">*</button>
+
+            <button class="btn" id="4">4</button>
+            <button class="btn" id="5">5</button>
+            <button class="btn" id="6">6</button>
+            <button class="btn operator" id="subtract" style="background-color: orange;">-</button>
+
+            <button class="btn" id="1">1</button>
+            <button class="btn" id="2">2</button>
+            <button class="btn" id="3">3</button>
+            <button class="btn operator" id="add" style="background-color: orange;">+</button>
+
+            <button class="btn" id="opr">+/-</button>
+            <button class="btn" id="0">0</button>
+            <button class="btn" id="decimal">.</button>
+            <button class="btn" id="equals" style="background-color: rgb(216, 49, 49);" >=</button>
+        </div>
+        </div>
+    </main>
+    <script>
+        const display = document.getElementById("display");
+const buttons = document.querySelectorAll(".btn");
+
+let currentInput = "";
+let resetNext = false;
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    const value = button.innerText;
+
+    // Clear
+    if (button.id === "clear") {
+      currentInput = "";
+      display.value = "";
+    }
+    // Backspace
+    else if (button.id === "backspace") {
+      currentInput = currentInput.slice(0, -1);
+      display.value = currentInput;
+    }
+    // Equals
+    else if (button.id === "equals") {
+      try {
+        currentInput = eval(currentInput.replace("%", "/100")).toString();
+        display.value = currentInput;
+      } catch {
+        display.value = "Error";
+        currentInput = "";
+      }
+    }
+    // Plus-Minus
+    else if (button.id === "plusMinus") {
+      if (currentInput) {
+        if (currentInput.startsWith("-")) {
+          currentInput = currentInput.slice(1);
+        } else {
+          currentInput = "-" + currentInput;
+        }
+        display.value = currentInput;
+      }
+    }
+    // Numbers & Operators
+    else {
+      currentInput += value;
+      display.value = currentInput;
+    }
+  });
+});
+
+    </script>
+</body>
+</html>
